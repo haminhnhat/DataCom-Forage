@@ -1,0 +1,27 @@
+name: First GitHub Actions Workflow
+
+run-name: ${{ github.actor }} is running the first workflow
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  TASK_NAME: Datacom GitHub Onboarding
+  STUDENT_NAME: Minh Nhat Ha
+
+jobs:
+  hello-github-actions:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
+
+      - name: Print workflow information
+        run: |
+          echo "Hello from GitHub Actions"
+          echo "Task: $TASK_NAME"
+          echo "Student: $STUDENT_NAME"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Workflow triggered by: $GITHUB_ACTOR"
